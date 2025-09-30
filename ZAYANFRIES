@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Zyn!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff;   
+      color: #000;        
+      text-align: center;
+      overflow-x: hidden;
+      padding-bottom: 50px; 
+    }
+    h1 {
+      font-size: 80px;
+      margin-top: 100px;
+      color: gold;
+      text-shadow: 3px 3px 10px #ff0080;
+    }
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+    #game {
+      margin-top: 200px;
+    }
+    canvas {
+      background: #f0f0f0;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday Zyn 🎉</h1>
+
+  <!-- Confetti -->
+  <div id="confetti-container"></div>
+
+  <!-- Mini-game -->
+  <div id="game">
+    <h2>Mini Game: Click the Shirt!</h2>
+    <canvas id="gameCanvas" width="400" height="400"></canvas>
+    <p id="score">Score: 0</p>
+  </div>
+
+  <script>
+    // Confetti
+    const confettiContainer = document.getElementById('confetti-container');
+    for (let i = 0; i < 100; i++) {
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti');
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.background = `hsl(${Math.random()*360},100%,50%)`;
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      confetti.style.opacity = Math.random();
+      confettiContainer.appendChild(confetti);
+    }
+
+    // Mini-game shirt
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    let score = 0;
+
+    function randomShirt() {
+      return {
+        x: Math.random() * 350 + 25,
+        y: Math.random() * 350 + 25,
+        width: 40,
+        height: 50,
+        color: `hsl(${Math.random() * 360}, 80%, 50%)`
+      };
+    }
+
+    let shirt = randomShirt();
+
+    function drawShirt() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // shirt body
+      ctx.fillStyle = shirt.color;
+      ctx.fillRect(shirt.x, shirt.y, shirt.width, shirt.height);
+
+      // left sleeve
+      ctx.beginPath();
+      ctx.moveTo(shirt.x, shirt.y);
+      ctx.lineTo(shirt.x - 10, shirt.y + 15);
+      ctx.lineTo(shirt.x, shirt.y + 20);
+      ctx.closePath();
+      ctx.fill();
+
+      // right sleeve
+      ctx.beginPath();
+      ctx.moveTo(shirt.x + shirt.width, shirt.y);
+      ctx.lineTo(shirt.x + shirt.width + 10, shirt.y + 15);
+      ctx.lineTo(shirt.x + shirt.width, shirt.y + 20);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    canvas.addEventListener("click", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const mouseX = e.clientX - rect.left;
+      const mouseY = e.clientY - rect.top;
+
+      if (mouseX >= shirt.x && mouseX <= shirt.x + shirt.width &&
+          mouseY >= shirt.y && mouseY <= shirt.y + shirt.height) {
+        score++;
+        document.getElementById("score").textContent = "Score: " + score;
+        shirt = randomShirt(); // new shirt, new color
+        drawShirt();
+      }
+    });
+
+    drawShirt();
+  </script>
+</body>
+</html>
